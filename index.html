@@ -8,8 +8,8 @@
       name="description"
       content="Demo PWA con validacion, saneamiento y CSP estricta."
     />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
@@ -97,9 +97,7 @@
       <p>Seguridad PWA 2026 - Demo educativa</p>
     </footer>
 
-    <script>
-      document.documentElement.classList.add('js');
-    </script>
+    <script nonce="pwa2026">document.documentElement.classList.add('js');</script>
     <script nonce="pwa2026" src="/app.js" defer></script>
   </body>
 </html>
