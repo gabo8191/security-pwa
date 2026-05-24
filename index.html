@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seguridad PWA</title>
+    <meta
+      name="description"
+      content="Demo PWA con validacion, saneamiento y CSP estricta."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Seguridad PWA</h1>
+      <p>Validacion, saneamiento y CSP estricta.</p>
+
+      <section>
+        <h2>Formulario</h2>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              minlength="3"
+              maxlength="40"
+              pattern="[A-Za-z][A-Za-z '\\-]{2,39}"
+              autocomplete="name"
+              aria-invalid="false"
+            />
+            <small>Solo letras, espacios, guion y apostrofe.</small>
+          </div>
+          <div class="field">
+            <label for="email">Correo</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              aria-invalid="false"
+            />
+          </div>
+          <div class="field">
+            <label for="message">Mensaje</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              minlength="10"
+              maxlength="300"
+              aria-invalid="false"
+            ></textarea>
+            <small>Minimo 10 caracteres. Maximo 300.</small>
+          </div>
+          <div class="actions">
+            <button type="submit">Validar y enviar</button>
+            <button type="button" id="reset-btn" class="secondary">
+              Limpiar
+            </button>
+          </div>
+        </form>
+        <div
+          id="feedback"
+          class="feedback"
+          role="status"
+          aria-live="polite"
+        ></div>
+        <ul id="errors" class="errors" aria-live="polite"></ul>
+      </section>
+
+      <section>
+        <h2>Resultado saneado</h2>
+        <pre id="safe-output" class="code">
+{
+  "name": "",
+  "email": "",
+  "message": ""
+}</pre
+        >
+      </section>
+
+      <section>
+        <h2>Estado PWA</h2>
+        <p id="sw-status">Service worker: sin registrar.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Seguridad PWA 2026 - Demo educativa</p>
+    </footer>
+
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script nonce="pwa2026" src="/app.js" defer></script>
+  </body>
+</html>
